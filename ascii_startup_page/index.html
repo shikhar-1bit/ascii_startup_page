@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google</title>
+<link rel="icon" type="image/svg+xml" href="search-emoji.svg">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; min-height: 100%; margin: 0; overflow: hidden; }
+body {
+  min-height: 100vh;
+  background: #000;
+  color: #f2f2f2;
+  font-family: ui-monospace, "Liberation Mono", monospace;
+}
+.frame {
+  min-height: 100vh;
+  border: 0;
+  background-color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+.page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(24px, 5vh, 52px) 12px 20px;
+}
+.logo-animation {
+  display: block;
+  width: min(92vw, 1100px);
+}
+.search {
+  width: min(410px, 88vw);
+  margin-top: clamp(28px, 6vh, 54px);
+  text-align: center;
+}
+.query-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 64px;
+  border: 2px solid #eee;
+}
+.query-box:focus-within { border-color: #fff; box-shadow: 0 0 0 1px #777; }
+
+.query {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  padding: 8px 12px;
+  font: 16px "Liberation Mono", monospace;
+}
+.query::placeholder { color: #777; opacity: 1; }
+.actions { display: flex; justify-content: center; gap: 18px; margin-top: 14px; }
+.actions a {
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #eee;
+  font: 16px "Liberation Mono", monospace;
+  cursor: pointer;
+}
+.actions a:hover { color: white; text-decoration: underline; }
+.shortcuts { width: min(760px, 92vw); margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; }
+.shortcut { color: #ccc; padding: 3px 0; text-decoration: none; text-align: center; }
+.shortcut:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+.shortcut-name, .shortcut-url { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shortcut-url { display: none; }
+.customize { position: fixed; right: 18px; bottom: 14px; width: 25px; height: 25px; border: 0; background: transparent; color: #777; padding: 0; font: 20px monospace; line-height: 25px; cursor: pointer; }
+.customize:hover { color: #fff; }
+.panel { position: fixed; z-index: 2; right: 18px; bottom: 52px; width: min(360px, calc(100vw - 36px)); padding: 22px; border: 1px solid #444; background: #111; box-shadow: 0 12px 40px #000; text-align: left; }
+.panel[hidden] { display: none; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.panel h2 { margin: 0; font-size: 17px; font-weight: normal; }
+.panel-close { border: 0; background: transparent; color: #aaa; font: 20px monospace; cursor: pointer; }
+.panel-label { display: block; color: #aaa; font-size: 12px; margin: 14px 0 6px; }
+.panel input { width: 100%; height: 38px; border: 1px solid #555; background: #000; color: #fff; padding: 8px; font: 13px monospace; }
+.panel button[type="submit"] { width: 100%; margin-top: 16px; padding: 10px; border: 1px solid #aaa; background: transparent; color: #fff; font: 13px monospace; cursor: pointer; }
+.panel button[type="submit"]:hover { background: #222; }
+.panel-hint { color: #777; font-size: 11px; line-height: 1.5; margin-top: 14px; }
+.saved-shortcuts { margin: 0 0 18px; padding: 0; list-style: none; }
+.saved-shortcuts li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #292929; padding: 9px 0; color: #ddd; font-size: 12px; }
+.saved-shortcuts li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saved-remove { flex: 0 0 auto; border: 0; background: transparent; color: #aaa; font: 12px monospace; cursor: pointer; }
+.saved-remove:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 560px) {
+  .search { margin-top: 48px; }
+  .actions a { font-size: 13px; }
+  .actions { gap: 12px; }
+}
+@media (max-height: 700px) {
+  .logo-animation { width: min(75vw, 850px); }
+  .search { margin-top: clamp(32px, 6vh, 55px); }
+}
+</style>
+</head>
+<body>
+<main class="frame">
+  <div class="page">
+    <canvas id="ascii-logo" class="logo-animation" role="img" aria-label="Animated ASCII Google wordmark"></canvas>
+    <form class="search" action="https://www.google.com/search" method="get">
+      <div class="query-box">
+        <input class="query" name="q" type="search" aria-label="Search the web" placeholder="Search..." autofocus>
+      </div>
+    </form>
+    <section class="shortcuts" id="shortcuts" aria-label="Shortcuts"></section>
+    <button class="customize" id="customize" type="button" title="Customize shortcuts" aria-label="Customize shortcuts">#</button>
+    <aside class="panel" id="panel" hidden>
+      <div class="panel-header"><h2>Shortcuts</h2><button class="panel-close" id="close-panel" type="button">×</button></div>
+      <ul class="saved-shortcuts" id="saved-shortcuts"></ul>
+      <form id="shortcut-form">
+        <label class="panel-label" for="shortcut-name">Name</label>
+        <input id="shortcut-name" required placeholder="My website">
+        <label class="panel-label" for="shortcut-url">Link</label>
+        <input id="shortcut-url" type="url" required placeholder="https://example.com">
+        <button type="submit">Add shortcut</button>
+      </form>
+      <p class="panel-hint">Your shortcuts will be saved locally in the browser.</p>
+    </aside>
+  </div>
+</main>
+<script src="logo-animation.js"></script>
+<script src="shortcuts.js"></script>
+</body>
+</html>
