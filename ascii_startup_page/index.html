@@ -133,5 +133,15 @@ body {
 </main>
 <script src="logo-animation.js"></script>
 <script src="shortcuts.js"></script>
+<script>
+  const query = document.querySelector(".query");
+  function focusSearch() {
+    query.focus({ preventScroll: true });
+  }
+
+  window.addEventListener("pageshow", focusSearch);
+  focusSearch();
+  setTimeout(focusSearch, 0);
+</script>
 </body>
 </html>
