@@ -1,10 +1,11 @@
 const searchForm = document.querySelector(".search");
 const queryInput = document.querySelector(".query");
 const suggestionsBox = document.getElementById("suggestions");
+const extensionApi = typeof browser !== "undefined" ? browser : chrome;
 let suggestionItems = [];
 let activeSuggestion = -1;
 let suggestionTimer;
-let suggestionRequest;
+let suggestionRequestId = 0;
 
 function hideSuggestions() {
   suggestionItems = [];
@@ -23,8 +24,7 @@ function chooseSuggestion(value) {
 function updateActiveSuggestion() {
   const buttons = suggestionsBox.querySelectorAll(".suggestion");
   buttons.forEach((button, index) => {
-    const selected = index === activeSuggestion;
-    button.setAttribute("aria-selected", selected ? "true" : "false");
+    button.setAttribute("aria-selected", index === activeSuggestion ? "true" : "false");
   });
   if (activeSuggestion >= 0) {
     queryInput.setAttribute("aria-activedescendant", `suggestion-${activeSuggestion}`);
@@ -52,17 +52,16 @@ function showSuggestions(items) {
 }
 
 async function fetchSuggestions(value) {
-  suggestionRequest?.abort();
-  suggestionRequest = new AbortController();
+  const requestId = ++suggestionRequestId;
   try {
-    const url = `https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=${encodeURIComponent(value)}`;
-    const response = await fetch(url, { signal: suggestionRequest.signal });
-    if (!response.ok) throw new Error(`Suggestion request failed: ${response.status}`);
-    const data = await response.json();
-    if (queryInput.value.trim() !== value) return;
-    showSuggestions(Array.isArray(data[1]) ? data[1].slice(0, 6) : []);
-  } catch (error) {
-    if (error.name !== "AbortError") hideSuggestions();
+    const result = await extensionApi.runtime.sendMessage({
+      type: "get-search-suggestions",
+      value
+    });
+    if (requestId !== suggestionRequestId || queryInput.value.trim() !== value) return;
+    showSuggestions(Array.isArray(result?.suggestions) ? result.suggestions : []);
+  } catch (_) {
+    if (requestId === suggestionRequestId) hideSuggestions();
   }
 }
 
@@ -71,7 +70,7 @@ queryInput.addEventListener("input", () => {
   hideSuggestions();
   const value = queryInput.value.trim();
   if (!value) {
-    suggestionRequest?.abort();
+    suggestionRequestId++;
     return;
   }
   suggestionTimer = setTimeout(() => fetchSuggestions(value), 180);
@@ -97,3 +96,4 @@ queryInput.addEventListener("keydown", event => {
 
 queryInput.addEventListener("blur", () => setTimeout(hideSuggestions, 120));
 searchForm.addEventListener("submit", hideSuggestions);
+
