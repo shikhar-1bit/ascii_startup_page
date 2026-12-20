@@ -16,6 +16,11 @@ const colorInputs = {
   text: document.getElementById("text-color"),
   strip: document.getElementById("strip-color")
 };
+const colorSwatches = {
+  background: document.getElementById("background-swatch"),
+  text: document.getElementById("text-swatch"),
+  strip: document.getElementById("strip-swatch")
+};
 
 function hexToRgb(hex) {
   const value = hex.replace("#", "");
@@ -27,6 +32,9 @@ function applyTheme() {
   colorInputs.background.value = theme.background;
   colorInputs.text.value = theme.text;
   colorInputs.strip.value = theme.strip;
+  colorSwatches.background.style.backgroundColor = theme.background;
+  colorSwatches.text.style.backgroundColor = theme.text;
+  colorSwatches.strip.style.backgroundColor = theme.strip;
   logo.setColors(hexToRgb(theme.text), hexToRgb(theme.strip));
   localStorage.setItem(themeStorageKey, JSON.stringify(theme));
 }
@@ -36,6 +44,7 @@ for (const [name, input] of Object.entries(colorInputs)) {
     theme[name] = input.value;
     applyTheme();
   });
+  colorSwatches[name].addEventListener("click", () => input.click());
 }
 
 applyTheme();

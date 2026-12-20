@@ -93,8 +93,9 @@ body {
 .panel-close { border: 0; background: transparent; color: #aaa; font: 20px monospace; cursor: pointer; }
 .panel-section { border-top: 1px solid #292929; margin-top: 20px; padding-top: 18px; }
 .panel-section h3 { margin: 0 0 12px; font-size: 14px; font-weight: normal; color: #ddd; }
-.color-row { display: flex; align-items: center; justify-content: flex-start; gap: 12px; margin: 10px 0; color: #aaa; font-size: 12px; }
-.color-row input[type="color"] { width: 44px; height: 28px; border: 1px solid #555; background: #000; padding: 2px; cursor: pointer; }
+.color-row { position: relative; display: flex; align-items: center; justify-content: space-between; margin: 10px 0; color: #aaa; font-size: 12px; }
+.color-swatch { width: 44px; height: 28px; border: 1px solid #555; background: #000; padding: 2px; cursor: pointer; }
+.color-input { position: absolute; right: 56px; width: 44px !important; height: 28px !important; opacity: 0; pointer-events: none; }
 .panel-label { display: block; color: #aaa; font-size: 12px; margin: 14px 0 6px; }
 .panel input { width: 100%; height: 38px; border: 1px solid #555; background: #000; color: #fff; padding: 8px; font: 13px monospace; }
 .panel button[type="submit"] { width: 100%; margin-top: 16px; padding: 10px; border: 1px solid #aaa; background: transparent; color: #fff; font: 13px monospace; cursor: pointer; }
@@ -132,9 +133,9 @@ body {
       <div class="panel-header"><h2>Shortcuts</h2><button class="panel-close" id="close-panel" type="button">×</button></div>
       <section class="panel-section" aria-labelledby="appearance-heading">
         <h3 id="appearance-heading">Appearance</h3>
-        <label class="color-row" for="background-color">Background <input id="background-color" type="color" value="#000000"></label>
-        <label class="color-row" for="text-color">ASCII text <input id="text-color" type="color" value="#e2e2e2"></label>
-        <label class="color-row" for="strip-color">Animated strip <input id="strip-color" type="color" value="#7dffbe"></label>
+        <div class="color-row"><span>Background</span><button class="color-swatch" id="background-swatch" type="button" aria-label="Choose background color"></button><input class="color-input" id="background-color" type="color" value="#000000" tabindex="-1"></div>
+        <div class="color-row"><span>ASCII text</span><button class="color-swatch" id="text-swatch" type="button" aria-label="Choose ASCII text color"></button><input class="color-input" id="text-color" type="color" value="#e2e2e2" tabindex="-1"></div>
+        <div class="color-row"><span>Animated strip</span><button class="color-swatch" id="strip-swatch" type="button" aria-label="Choose animated strip color"></button><input class="color-input" id="strip-color" type="color" value="#7dffbe" tabindex="-1"></div>
       </section>
       <ul class="saved-shortcuts" id="saved-shortcuts"></ul>
       <form id="shortcut-form">
