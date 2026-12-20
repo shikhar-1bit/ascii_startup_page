@@ -93,6 +93,11 @@ body {
 .panel-close { border: 0; background: transparent; color: #aaa; font: 20px monospace; cursor: pointer; }
 .panel-section { position: relative; border-top: 1px solid #292929; margin-top: 20px; padding-top: 18px; }
 .panel-section h3 { margin: 0 0 12px; font-size: 14px; font-weight: normal; color: #ddd; }
+.setting-row, .setting-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0; color: #aaa; font-size: 12px; }
+.setting-row select { min-width: 150px; border: 1px solid #555; background: #000; color: #ddd; padding: 6px; font: 12px monospace; }
+.setting-toggle { justify-content: flex-start; }
+.setting-toggle input { width: auto; height: auto; accent-color: #7dffbe; }
+.hide-page-search .search { display: none; }
 .color-row { position: relative; display: flex; align-items: center; justify-content: space-between; margin: 10px 0; color: #aaa; font-size: 12px; }
 .color-actions { display: flex; align-items: center; gap: 7px; }
 .color-swatch { width: 44px; height: 28px; border: 1px solid #555; background: #000; padding: 2px; cursor: pointer; }
@@ -133,7 +138,7 @@ body {
     <canvas id="ascii-logo" class="logo-animation" role="img" aria-label="Animated ASCII Google wordmark"></canvas>
     <form class="search" action="https://www.google.com/search" method="get">
       <div class="query-box">
-        <input class="query" name="q" type="search" aria-label="Search the web" placeholder="Search..." autocomplete="off" autofocus>
+        <input class="query" name="q" type="search" aria-label="Search the web" placeholder="Search..." autocomplete="off">
       </div>
       <div class="suggestions" id="suggestions" role="listbox" aria-label="Search suggestions" hidden></div>
     </form>
@@ -141,6 +146,16 @@ body {
     <button class="customize" id="customize" type="button" title="Customize shortcuts" aria-label="Customize shortcuts">#</button>
     <aside class="panel" id="panel" hidden>
       <div class="panel-header"><h2>Shortcuts</h2><button class="panel-close" id="close-panel" type="button">×</button></div>
+      <section class="panel-section" aria-labelledby="search-heading">
+        <h3 id="search-heading">Search</h3>
+        <label class="setting-row" for="search-mode">Focus on
+          <select id="search-mode">
+            <option value="page">Page search box</option>
+            <option value="browser">Browser address bar</option>
+          </select>
+        </label>
+        <label class="setting-toggle" for="show-page-search"><input id="show-page-search" type="checkbox" checked> Show page search box</label>
+      </section>
       <section class="panel-section" aria-labelledby="appearance-heading">
         <h3 id="appearance-heading">Appearance</h3>
         <div class="color-row"><span>Background</span><span class="color-actions"><button class="color-swatch" id="background-swatch" type="button" aria-label="Choose background color"></button><button class="reset-color" data-color="background" type="button" title="Reset background" aria-label="Reset background">↺</button></span></div>
@@ -165,18 +180,23 @@ body {
   </div>
 </main>
 <script src="logo-animation.js"></script>
+<script src="search-settings.js"></script>
 <script src="theme.js"></script>
 <script src="suggestions.js"></script>
 <script src="shortcuts.js"></script>
 <script>
   const query = document.querySelector(".query");
-  function focusSearch() {
-    query.focus({ preventScroll: true });
-  }
+  let storedSearchPreferences = {};
+  try { storedSearchPreferences = JSON.parse(localStorage.getItem("ascii_startup_page_search_preferences") || "{}"); } catch (_) {}
+  if (storedSearchPreferences.mode !== "browser") {
+    function focusSearch() {
+      query.focus({ preventScroll: true });
+    }
 
-  window.addEventListener("pageshow", focusSearch);
-  focusSearch();
-  setTimeout(focusSearch, 0);
+    window.addEventListener("pageshow", focusSearch);
+    focusSearch();
+    setTimeout(focusSearch, 0);
+  }
 </script>
 </body>
 </html>

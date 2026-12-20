@@ -1,4 +1,9 @@
 const query = document.querySelector(".query");
+let storedSearchPreferences = {};
+try { storedSearchPreferences = JSON.parse(localStorage.getItem("ascii_startup_page_search_preferences") || "{}"); } catch (_) {}
+if (storedSearchPreferences.mode === "browser") {
+  // Leave focus in Firefox's address bar for users who prefer native search.
+} else {
 function focusSearch() {
   query.focus({ preventScroll: true });
 }
@@ -18,4 +23,5 @@ if (!location.search) {
     await browser.tabs.create(props);
     if (tab && tab.id != null) await browser.tabs.remove(tab.id);
   })();
+}
 }
