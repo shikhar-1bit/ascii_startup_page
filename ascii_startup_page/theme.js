@@ -16,7 +16,7 @@ const picker = document.getElementById("color-picker");
 const pickerSurface = document.getElementById("picker-sv");
 const pickerCursor = document.getElementById("picker-cursor");
 const pickerHue = document.getElementById("picker-hue");
-const pickerValue = document.getElementById("picker-value");
+const pickerHex = document.getElementById("picker-hex");
 let activeColor = "text";
 let hsv = { h: 150, s: 1, v: 1 };
 
@@ -69,7 +69,7 @@ function renderPicker() {
   pickerCursor.style.left = `${hsv.s * 100}%`;
   pickerCursor.style.top = `${(1 - hsv.v) * 100}%`;
   pickerHue.value = hsv.h;
-  pickerValue.textContent = rgbToHex(hsvToRgb(hsv));
+  pickerHex.value = rgbToHex(hsvToRgb(hsv));
 }
 
 function updateActiveColor() {
@@ -107,6 +107,20 @@ pickerSurface.addEventListener("pointerup", event => pickerSurface.releasePointe
 pickerHue.addEventListener("input", () => {
   hsv.h = Number(pickerHue.value);
   updateActiveColor();
+});
+pickerHex.addEventListener("change", () => {
+  const value = pickerHex.value.trim().replace(/^#?/, "#");
+  if (!/^#[0-9a-f]{6}$/i.test(value)) {
+    renderPicker();
+    return;
+  }
+  hsv = rgbToHsv(hexToRgb(value));
+  updateActiveColor();
+});
+document.getElementById("reset-colors").addEventListener("click", () => {
+  theme = { ...defaultTheme };
+  applyTheme();
+  openPicker(activeColor);
 });
 document.getElementById("picker-close").addEventListener("click", () => { picker.hidden = true; });
 document.addEventListener("keydown", event => {

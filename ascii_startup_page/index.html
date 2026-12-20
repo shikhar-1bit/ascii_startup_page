@@ -92,7 +92,9 @@ body {
 .panel h2 { margin: 0; font-size: 17px; font-weight: normal; }
 .panel-close { border: 0; background: transparent; color: #aaa; font: 20px monospace; cursor: pointer; }
 .panel-section { position: relative; border-top: 1px solid #292929; margin-top: 20px; padding-top: 18px; }
-.panel-section h3 { margin: 0 0 12px; font-size: 14px; font-weight: normal; color: #ddd; }
+.panel-section h3 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; font-size: 14px; font-weight: normal; color: #ddd; }
+.reset-colors { width: 24px; height: 24px; border: 1px solid #555; border-radius: 50%; background: transparent; color: #aaa; font: 16px monospace; line-height: 20px; cursor: pointer; }
+.reset-colors:hover { border-color: #aaa; color: #fff; }
 .color-row { position: relative; display: flex; align-items: center; justify-content: space-between; margin: 10px 0; color: #aaa; font-size: 12px; }
 .color-swatch { width: 44px; height: 28px; border: 1px solid #555; background: #000; padding: 2px; cursor: pointer; }
 .color-picker { position: absolute; z-index: 3; top: 36px; right: 56px; width: 220px; padding: 12px; border: 1px solid #555; background: #191919; box-shadow: 0 10px 30px #000; }
@@ -101,7 +103,7 @@ body {
 .picker-cursor { position: absolute; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #000; transform: translate(-50%, -50%); pointer-events: none; }
 .picker-hue { width: 100%; height: 18px; margin: 12px 0 8px; accent-color: #7dffbe; cursor: pointer; }
 .picker-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.picker-value { color: #ddd; font-size: 12px; }
+.picker-hex { width: 92px !important; height: 28px !important; margin: 0 !important; padding: 5px 7px !important; color: #ddd !important; font: 12px monospace !important; text-transform: uppercase; }
 .picker-close { border: 1px solid #777; background: transparent; color: #fff; padding: 5px 10px; font: 12px monospace; cursor: pointer; }
 .panel-label { display: block; color: #aaa; font-size: 12px; margin: 14px 0 6px; }
 .panel input { width: 100%; height: 38px; border: 1px solid #555; background: #000; color: #fff; padding: 8px; font: 13px monospace; }
@@ -139,14 +141,14 @@ body {
     <aside class="panel" id="panel" hidden>
       <div class="panel-header"><h2>Shortcuts</h2><button class="panel-close" id="close-panel" type="button">×</button></div>
       <section class="panel-section" aria-labelledby="appearance-heading">
-        <h3 id="appearance-heading">Appearance</h3>
+        <h3 id="appearance-heading">Appearance <button class="reset-colors" id="reset-colors" type="button" title="Reset colors" aria-label="Reset colors">↺</button></h3>
         <div class="color-row"><span>Background</span><button class="color-swatch" id="background-swatch" type="button" aria-label="Choose background color"></button></div>
         <div class="color-row"><span>ASCII text</span><button class="color-swatch" id="text-swatch" type="button" aria-label="Choose ASCII text color"></button></div>
         <div class="color-row"><span>Animated strip</span><button class="color-swatch" id="strip-swatch" type="button" aria-label="Choose animated strip color"></button></div>
         <div class="color-picker" id="color-picker" hidden>
           <div class="picker-sv" id="picker-sv"><span class="picker-cursor" id="picker-cursor"></span></div>
           <input class="picker-hue" id="picker-hue" type="range" min="0" max="360" value="150" aria-label="Color hue">
-          <div class="picker-footer"><span class="picker-value" id="picker-value">#000000</span><button class="picker-close" id="picker-close" type="button">Done</button></div>
+          <div class="picker-footer"><input class="picker-hex" id="picker-hex" type="text" value="#000000" maxlength="7" spellcheck="false" aria-label="Hex color code"><button class="picker-close" id="picker-close" type="button">Done</button></div>
         </div>
       </section>
       <ul class="saved-shortcuts" id="saved-shortcuts"></ul>
