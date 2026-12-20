@@ -37,6 +37,7 @@ body {
   width: min(92vw, 1100px);
 }
 .search {
+  position: relative;
   width: min(410px, 88vw);
   margin-top: clamp(28px, 6vh, 54px);
   text-align: center;
@@ -62,6 +63,11 @@ body {
   font: 16px "Liberation Mono", monospace;
 }
 .query::placeholder { color: #777; opacity: 1; }
+.suggestions { position: absolute; z-index: 1; top: 72px; left: 0; width: 100%; border: 1px solid #444; background: #111; box-shadow: 0 12px 30px #000; text-align: left; }
+.suggestions[hidden] { display: none; }
+.suggestion { display: block; width: 100%; padding: 10px 12px; border: 0; border-bottom: 1px solid #292929; background: transparent; color: #ddd; font: 14px "Liberation Mono", monospace; text-align: left; cursor: pointer; }
+.suggestion:last-child { border-bottom: 0; }
+.suggestion:hover, .suggestion[aria-selected="true"] { background: #222; color: #fff; }
 .actions { display: flex; justify-content: center; gap: 18px; margin-top: 14px; }
 .actions a {
   text-decoration: none;
@@ -116,8 +122,9 @@ body {
     <canvas id="ascii-logo" class="logo-animation" role="img" aria-label="Animated ASCII Google wordmark"></canvas>
     <form class="search" action="https://www.google.com/search" method="get">
       <div class="query-box">
-        <input class="query" name="q" type="search" aria-label="Search the web" placeholder="Search..." autofocus>
+        <input class="query" name="q" type="search" aria-label="Search the web" placeholder="Search..." autocomplete="off" autofocus>
       </div>
+      <div class="suggestions" id="suggestions" role="listbox" aria-label="Search suggestions" hidden></div>
     </form>
     <section class="shortcuts" id="shortcuts" aria-label="Shortcuts"></section>
     <button class="customize" id="customize" type="button" title="Customize shortcuts" aria-label="Customize shortcuts">#</button>
@@ -143,6 +150,7 @@ body {
 </main>
 <script src="logo-animation.js"></script>
 <script src="theme.js"></script>
+<script src="suggestions.js"></script>
 <script src="shortcuts.js"></script>
 <script src="focus.js"></script>
 </body>

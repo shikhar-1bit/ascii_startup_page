@@ -3,6 +3,9 @@
   "name": "ascii_startup_page",
   "version": "1.0.1",
   "description": "Animated ASCII search page for every new tab.",
+  "host_permissions": [
+    "https://suggestqueries.google.com/*"
+  ],
   "chrome_url_overrides": {
     "newtab": "index.html"
   }
