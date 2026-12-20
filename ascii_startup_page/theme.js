@@ -117,11 +117,12 @@ pickerHex.addEventListener("change", () => {
   hsv = rgbToHsv(hexToRgb(value));
   updateActiveColor();
 });
-document.getElementById("reset-colors").addEventListener("click", () => {
-  theme = { ...defaultTheme };
+document.querySelectorAll(".reset-color").forEach(button => button.addEventListener("click", () => {
+  const name = button.dataset.color;
+  theme[name] = defaultTheme[name];
   applyTheme();
-  openPicker(activeColor);
-});
+  if (activeColor === name) openPicker(name);
+}));
 document.getElementById("picker-close").addEventListener("click", () => { picker.hidden = true; });
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") picker.hidden = true;

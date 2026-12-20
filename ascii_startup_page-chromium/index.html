@@ -92,11 +92,12 @@ body {
 .panel h2 { margin: 0; font-size: 17px; font-weight: normal; }
 .panel-close { border: 0; background: transparent; color: #aaa; font: 20px monospace; cursor: pointer; }
 .panel-section { position: relative; border-top: 1px solid #292929; margin-top: 20px; padding-top: 18px; }
-.panel-section h3 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; font-size: 14px; font-weight: normal; color: #ddd; }
-.reset-colors { width: 24px; height: 24px; border: 1px solid #555; border-radius: 50%; background: transparent; color: #aaa; font: 16px monospace; line-height: 20px; cursor: pointer; }
-.reset-colors:hover { border-color: #aaa; color: #fff; }
+.panel-section h3 { margin: 0 0 12px; font-size: 14px; font-weight: normal; color: #ddd; }
 .color-row { position: relative; display: flex; align-items: center; justify-content: space-between; margin: 10px 0; color: #aaa; font-size: 12px; }
+.color-actions { display: flex; align-items: center; gap: 7px; }
 .color-swatch { width: 44px; height: 28px; border: 1px solid #555; background: #000; padding: 2px; cursor: pointer; }
+.reset-color { width: 18px; height: 18px; border: 0; background: transparent; color: #888; padding: 0; font: 15px monospace; line-height: 18px; cursor: pointer; }
+.reset-color:hover { color: #fff; }
 .color-picker { position: absolute; z-index: 3; top: 36px; right: 56px; width: 220px; padding: 12px; border: 1px solid #555; background: #191919; box-shadow: 0 10px 30px #000; }
 .color-picker[hidden] { display: none; }
 .picker-sv { position: relative; width: 100%; height: 130px; cursor: crosshair; background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(150 100% 50%)); }
@@ -141,10 +142,10 @@ body {
     <aside class="panel" id="panel" hidden>
       <div class="panel-header"><h2>Shortcuts</h2><button class="panel-close" id="close-panel" type="button">×</button></div>
       <section class="panel-section" aria-labelledby="appearance-heading">
-        <h3 id="appearance-heading">Appearance <button class="reset-colors" id="reset-colors" type="button" title="Reset colors" aria-label="Reset colors">↺</button></h3>
-        <div class="color-row"><span>Background</span><button class="color-swatch" id="background-swatch" type="button" aria-label="Choose background color"></button></div>
-        <div class="color-row"><span>ASCII text</span><button class="color-swatch" id="text-swatch" type="button" aria-label="Choose ASCII text color"></button></div>
-        <div class="color-row"><span>Animated strip</span><button class="color-swatch" id="strip-swatch" type="button" aria-label="Choose animated strip color"></button></div>
+        <h3 id="appearance-heading">Appearance</h3>
+        <div class="color-row"><span>Background</span><span class="color-actions"><button class="color-swatch" id="background-swatch" type="button" aria-label="Choose background color"></button><button class="reset-color" data-color="background" type="button" title="Reset background" aria-label="Reset background">↺</button></span></div>
+        <div class="color-row"><span>ASCII text</span><span class="color-actions"><button class="color-swatch" id="text-swatch" type="button" aria-label="Choose ASCII text color"></button><button class="reset-color" data-color="text" type="button" title="Reset ASCII text color" aria-label="Reset ASCII text color">↺</button></span></div>
+        <div class="color-row"><span>Animated strip</span><span class="color-actions"><button class="color-swatch" id="strip-swatch" type="button" aria-label="Choose animated strip color"></button><button class="reset-color" data-color="strip" type="button" title="Reset animated strip color" aria-label="Reset animated strip color">↺</button></span></div>
         <div class="color-picker" id="color-picker" hidden>
           <div class="picker-sv" id="picker-sv"><span class="picker-cursor" id="picker-cursor"></span></div>
           <input class="picker-hue" id="picker-hue" type="range" min="0" max="360" value="150" aria-label="Color hue">
