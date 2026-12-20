@@ -91,11 +91,18 @@ body {
 .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
 .panel h2 { margin: 0; font-size: 17px; font-weight: normal; }
 .panel-close { border: 0; background: transparent; color: #aaa; font: 20px monospace; cursor: pointer; }
-.panel-section { border-top: 1px solid #292929; margin-top: 20px; padding-top: 18px; }
+.panel-section { position: relative; border-top: 1px solid #292929; margin-top: 20px; padding-top: 18px; }
 .panel-section h3 { margin: 0 0 12px; font-size: 14px; font-weight: normal; color: #ddd; }
 .color-row { position: relative; display: flex; align-items: center; justify-content: space-between; margin: 10px 0; color: #aaa; font-size: 12px; }
 .color-swatch { width: 44px; height: 28px; border: 1px solid #555; background: #000; padding: 2px; cursor: pointer; }
-.color-input { position: absolute; right: 56px; width: 44px !important; height: 28px !important; opacity: 0; pointer-events: none; }
+.color-picker { position: absolute; z-index: 3; top: 36px; right: 56px; width: 220px; padding: 12px; border: 1px solid #555; background: #191919; box-shadow: 0 10px 30px #000; }
+.color-picker[hidden] { display: none; }
+.picker-sv { position: relative; width: 100%; height: 130px; cursor: crosshair; background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(150 100% 50%)); }
+.picker-cursor { position: absolute; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #000; transform: translate(-50%, -50%); pointer-events: none; }
+.picker-hue { width: 100%; height: 18px; margin: 12px 0 8px; accent-color: #7dffbe; cursor: pointer; }
+.picker-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.picker-value { color: #ddd; font-size: 12px; }
+.picker-close { border: 1px solid #777; background: transparent; color: #fff; padding: 5px 10px; font: 12px monospace; cursor: pointer; }
 .panel-label { display: block; color: #aaa; font-size: 12px; margin: 14px 0 6px; }
 .panel input { width: 100%; height: 38px; border: 1px solid #555; background: #000; color: #fff; padding: 8px; font: 13px monospace; }
 .panel button[type="submit"] { width: 100%; margin-top: 16px; padding: 10px; border: 1px solid #aaa; background: transparent; color: #fff; font: 13px monospace; cursor: pointer; }
@@ -133,9 +140,14 @@ body {
       <div class="panel-header"><h2>Shortcuts</h2><button class="panel-close" id="close-panel" type="button">×</button></div>
       <section class="panel-section" aria-labelledby="appearance-heading">
         <h3 id="appearance-heading">Appearance</h3>
-        <div class="color-row"><span>Background</span><button class="color-swatch" id="background-swatch" type="button" aria-label="Choose background color"></button><input class="color-input" id="background-color" type="color" value="#000000" tabindex="-1"></div>
-        <div class="color-row"><span>ASCII text</span><button class="color-swatch" id="text-swatch" type="button" aria-label="Choose ASCII text color"></button><input class="color-input" id="text-color" type="color" value="#e2e2e2" tabindex="-1"></div>
-        <div class="color-row"><span>Animated strip</span><button class="color-swatch" id="strip-swatch" type="button" aria-label="Choose animated strip color"></button><input class="color-input" id="strip-color" type="color" value="#7dffbe" tabindex="-1"></div>
+        <div class="color-row"><span>Background</span><button class="color-swatch" id="background-swatch" type="button" aria-label="Choose background color"></button></div>
+        <div class="color-row"><span>ASCII text</span><button class="color-swatch" id="text-swatch" type="button" aria-label="Choose ASCII text color"></button></div>
+        <div class="color-row"><span>Animated strip</span><button class="color-swatch" id="strip-swatch" type="button" aria-label="Choose animated strip color"></button></div>
+        <div class="color-picker" id="color-picker" hidden>
+          <div class="picker-sv" id="picker-sv"><span class="picker-cursor" id="picker-cursor"></span></div>
+          <input class="picker-hue" id="picker-hue" type="range" min="0" max="360" value="150" aria-label="Color hue">
+          <div class="picker-footer"><span class="picker-value" id="picker-value">#000000</span><button class="picker-close" id="picker-close" type="button">Done</button></div>
+        </div>
       </section>
       <ul class="saved-shortcuts" id="saved-shortcuts"></ul>
       <form id="shortcut-form">
