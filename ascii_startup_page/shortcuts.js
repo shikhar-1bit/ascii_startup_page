@@ -14,6 +14,30 @@ try {
 const list = document.getElementById("shortcuts");
 const savedList = document.getElementById("saved-shortcuts");
 const panel = document.getElementById("panel");
+const scribbleCharacters = "░▒▓<>/\\*+=~!?";
+
+function attachScribble(link, nameNode, label) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let timer = 0;
+  const animate = () => {
+    clearInterval(timer);
+    let frame = 0;
+    timer = setInterval(() => {
+      frame++;
+      const locked = Math.floor(label.length * frame / 7);
+      nameNode.textContent = Array.from(label, (character, index) => {
+        if (character === "[" || character === "]" || index < locked) return character;
+        return scribbleCharacters[Math.floor(Math.random() * scribbleCharacters.length)];
+      }).join("");
+      if (frame >= 7) {
+        clearInterval(timer);
+        nameNode.textContent = label;
+      }
+    }, 38);
+  };
+  link.addEventListener("pointerenter", animate);
+  link.addEventListener("focus", animate);
+}
 
 function renderShortcuts() {
   localStorage.setItem(storageKey, JSON.stringify(shortcuts));
@@ -22,7 +46,12 @@ function renderShortcuts() {
     link.className = "shortcut";
     link.href = item.url;
     link.innerHTML = '<span class="shortcut-name"></span><span class="shortcut-url"></span>';
-    link.querySelector(".shortcut-name").textContent = `[${item.name}]`;
+    const nameNode = link.querySelector(".shortcut-name");
+    const label = `[${item.name}]`;
+    nameNode.textContent = label;
+    nameNode.setAttribute("aria-hidden", "true");
+    link.setAttribute("aria-label", item.name);
+    attachScribble(link, nameNode, label);
     return link;
   }));
 
@@ -36,6 +65,7 @@ function renderShortcuts() {
     });
     return row;
   }));
+  window.dispatchEvent(new Event("shortcutsrendered"));
 }
 
 document.getElementById("customize").addEventListener("click", () => {

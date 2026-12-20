@@ -57,11 +57,13 @@ function hsvToRgb({ h, s, v }) {
 
 function applyTheme() {
   document.documentElement.style.setProperty("--page-bg", theme.background);
+  document.documentElement.style.setProperty("--clock-color", theme.text);
   colorSwatches.background.style.backgroundColor = theme.background;
   colorSwatches.text.style.backgroundColor = theme.text;
   colorSwatches.strip.style.backgroundColor = theme.strip;
   logo.setColors(hexToRgb(theme.text), hexToRgb(theme.strip));
   localStorage.setItem(themeStorageKey, JSON.stringify(theme));
+  window.dispatchEvent(new CustomEvent("themechange", { detail: { text: hexToRgb(theme.text), strip: hexToRgb(theme.strip) } }));
 }
 
 function renderPicker() {

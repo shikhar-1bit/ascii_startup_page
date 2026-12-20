@@ -13,7 +13,22 @@ function asciiLogo(canvas, opts = {}) {
     G:["01110","10001","10000","10111","10001","10001","01110"],
     O:["01110","10001","10001","10001","10001","10001","01110"],
     L:["10000","10000","10000","10000","10000","10000","11111"],
-    E:["11111","10000","10000","11110","10000","10000","11111"]
+    E:["11111","10000","10000","11110","10000","10000","11111"],
+    "0":["01110","10001","10011","10101","11001","10001","01110"],
+    "1":["00100","01100","00100","00100","00100","00100","01110"],
+    "2":["01110","10001","00001","00010","00100","01000","11111"],
+    "3":["11110","00001","00001","01110","00001","00001","11110"],
+    "4":["00010","00110","01010","10010","11111","00010","00010"],
+    "5":["11111","10000","10000","11110","00001","00001","11110"],
+    "6":["01110","10000","10000","11110","10001","10001","01110"],
+    "7":["11111","00001","00010","00100","01000","01000","01000"],
+    "8":["01110","10001","10001","01110","10001","10001","01110"],
+    "9":["01110","10001","10001","01111","00001","00001","01110"],
+    ":":["00000","00100","00100","00000","00100","00100","00000"],
+    A:["01110","10001","10001","11111","10001","10001","10001"],
+    P:["11110","10001","10001","11110","10000","10000","10000"],
+    M:["10001","11011","10101","10101","10001","10001","10001"],
+    " ":["00000","00000","00000","00000","00000","00000","00000"]
   };
   const SX=3, SY=2, GAP=1, DEPTH=2, PADX=4, PADY=5, BW=9, INTRO=2.8;
   const n = O.text.length;
@@ -46,22 +61,27 @@ function asciiLogo(canvas, opts = {}) {
 
   // ---- masks: 1 = letter face, 2/3 = shadow layers ----
   const type = new Uint8Array(W*H), face = new Uint8Array(W*H);
-  [...O.text].forEach((ch, li) => FONT[ch].forEach((row, ry) => {
-    for (let rx=0; rx<5; rx++) if (row[rx] === "1")
-      for (let dy=0; dy<SY; dy++) for (let dx=0; dx<SX; dx++)
-        face[(PADY + ry*SY + dy)*W + PADX + (li*(5+GAP) + rx)*SX + dx] = 1;
-  }));
-  for (let y=0; y<H; y++) for (let x=0; x<W; x++) {
-    const i = y*W + x;
-    if (face[i]) { type[i] = 1; continue; }
-    for (let d=1; d<=DEPTH; d++) {
-      const sx = x-2*d, sy = y-d;
-      if (sx>=0 && sy>=0 && face[sy*W+sx]) { type[i] = d+1; break; }
-    }
-  }
   const hash = Float32Array.from({length:W*H}, Math.random);
   const cells = [], faces = [], box = [];
-  for (let i=0; i<W*H; i++) if (type[i]) { cells.push(i); if (type[i] === 1) faces.push(i); }
+  function rebuildText(text) {
+    O.text = text;
+    face.fill(0); type.fill(0); cells.length = 0; faces.length = 0;
+    [...text].forEach((ch, li) => (FONT[ch] || FONT[" "]).forEach((row, ry) => {
+      for (let rx=0; rx<5; rx++) if (row[rx] === "1")
+        for (let dy=0; dy<SY; dy++) for (let dx=0; dx<SX; dx++)
+          face[(PADY + ry*SY + dy)*W + PADX + (li*(5+GAP) + rx)*SX + dx] = 1;
+    }));
+    for (let y=0; y<H; y++) for (let x=0; x<W; x++) {
+      const i = y*W + x;
+      if (face[i]) { type[i] = 1; continue; }
+      for (let d=1; d<=DEPTH; d++) {
+        const sx = x-2*d, sy = y-d;
+        if (sx>=0 && sy>=0 && face[sy*W+sx]) { type[i] = d+1; break; }
+      }
+    }
+    for (let i=0; i<W*H; i++) if (type[i]) { cells.push(i); if (type[i] === 1) faces.push(i); }
+  }
+  rebuildText(O.text);
   for (let y=PADY; y<PADY+FH+DEPTH; y++) for (let x=PADX; x<PADX+FW+DEPTH*2; x++) box.push(y*W+x);
 
   // ---- sizing ----
@@ -183,6 +203,11 @@ function asciiLogo(canvas, opts = {}) {
     start() { if (!raf) raf = requestAnimationFrame(frame); },
     stop() { cancelAnimationFrame(raf); raf = 0; },
     replay() { if (!still) { T = 0; sp.length = 0; } },
+    setText(text) {
+      if (text.length !== n) return false;
+      rebuildText(text);
+      return true;
+    },
     setColors(body, glow) { setColors(body, glow); }
   };
 }
