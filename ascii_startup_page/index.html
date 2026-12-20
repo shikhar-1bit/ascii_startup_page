@@ -6,19 +6,19 @@
 <title>Google</title>
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <style>
-:root { color-scheme: dark; }
+:root { color-scheme: dark; --page-bg: #000; }
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; min-height: 100%; margin: 0; overflow: hidden; }
 body {
   min-height: 100vh;
-  background: #000;
+  background: var(--page-bg);
   color: #f2f2f2;
   font-family: ui-monospace, "Liberation Mono", monospace;
 }
 .frame {
   min-height: 100vh;
   border: 0;
-  background-color: #000;
+  background-color: var(--page-bg);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -85,6 +85,10 @@ body {
 .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
 .panel h2 { margin: 0; font-size: 17px; font-weight: normal; }
 .panel-close { border: 0; background: transparent; color: #aaa; font: 20px monospace; cursor: pointer; }
+.panel-section { border-top: 1px solid #292929; margin-top: 20px; padding-top: 18px; }
+.panel-section h3 { margin: 0 0 12px; font-size: 14px; font-weight: normal; color: #ddd; }
+.color-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0; color: #aaa; font-size: 12px; }
+.color-row input[type="color"] { width: 44px; height: 28px; border: 1px solid #555; background: #000; padding: 2px; cursor: pointer; }
 .panel-label { display: block; color: #aaa; font-size: 12px; margin: 14px 0 6px; }
 .panel input { width: 100%; height: 38px; border: 1px solid #555; background: #000; color: #fff; padding: 8px; font: 13px monospace; }
 .panel button[type="submit"] { width: 100%; margin-top: 16px; padding: 10px; border: 1px solid #aaa; background: transparent; color: #fff; font: 13px monospace; cursor: pointer; }
@@ -119,6 +123,12 @@ body {
     <button class="customize" id="customize" type="button" title="Customize shortcuts" aria-label="Customize shortcuts">#</button>
     <aside class="panel" id="panel" hidden>
       <div class="panel-header"><h2>Shortcuts</h2><button class="panel-close" id="close-panel" type="button">×</button></div>
+      <section class="panel-section" aria-labelledby="appearance-heading">
+        <h3 id="appearance-heading">Appearance</h3>
+        <label class="color-row" for="background-color">Background <input id="background-color" type="color" value="#000000"></label>
+        <label class="color-row" for="text-color">ASCII text <input id="text-color" type="color" value="#e2e2e2"></label>
+        <label class="color-row" for="strip-color">Animated strip <input id="strip-color" type="color" value="#7dffbe"></label>
+      </section>
       <ul class="saved-shortcuts" id="saved-shortcuts"></ul>
       <form id="shortcut-form">
         <label class="panel-label" for="shortcut-name">Name</label>
@@ -132,6 +142,7 @@ body {
   </div>
 </main>
 <script src="logo-animation.js"></script>
+<script src="theme.js"></script>
 <script src="shortcuts.js"></script>
 <script src="focus.js"></script>
 </body>

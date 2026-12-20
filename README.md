@@ -12,6 +12,7 @@ A minimal animated ASCII search and startup page for Firefox and Chromium-based 
 
 - Animated ASCII wordmark.
 - Google search field.
+- Customizable background, ASCII text, and animated strip colors.
 - Customizable text shortcuts.
 - Add and remove shortcuts from the `#` settings panel.
 - Shortcuts persist locally in the browser.

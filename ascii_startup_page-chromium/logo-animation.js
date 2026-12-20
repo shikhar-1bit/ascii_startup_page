@@ -33,8 +33,15 @@ function asciiLogo(canvas, opts = {}) {
   ];
   const ALL = FAMS.flat(), NEAR = [..."░▒╲▚▓"], FAR = [..."·∙░╲"], SPARK = [..."✦✧+·˙"];
   const mix = (a,b,t) => a.map((v,i) => Math.round(v + (b[i]-v)*t));
-  const COL = [...Array(8)].map((_, i) => "rgb(" + mix(O.body, O.glow, i/7) + ")");
-  const SHADE = "rgb(" + O.shade + ")";
+  let COL = [];
+  let SHADE = "";
+  function setColors(body, glow) {
+    O.body = body;
+    O.glow = glow;
+    COL = [...Array(8)].map((_, i) => "rgb(" + mix(O.body, O.glow, i/7) + ")");
+    SHADE = "rgb(" + O.body.map(value => Math.round(value * 0.6)) + ")";
+  }
+  setColors(O.body, O.glow);
   const hs = (a,b) => ((a*2654435761 + b*40503) >>> 0);
 
   // ---- masks: 1 = letter face, 2/3 = shadow layers ----
@@ -175,7 +182,8 @@ function asciiLogo(canvas, opts = {}) {
   return {
     start() { if (!raf) raf = requestAnimationFrame(frame); },
     stop() { cancelAnimationFrame(raf); raf = 0; },
-    replay() { if (!still) { T = 0; sp.length = 0; } }
+    replay() { if (!still) { T = 0; sp.length = 0; } },
+    setColors(body, glow) { setColors(body, glow); }
   };
 }
 const logo = asciiLogo(document.getElementById("ascii-logo"));
